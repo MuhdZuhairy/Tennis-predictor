@@ -30,6 +30,9 @@ FEATURE_COLS = [
     "surface_enc",
     "court_enc",
     "best_of",
+    "p1_form_10",
+    "p2_form_10",
+    "form_diff",
 ]
 
 # ---------------------------------------------------------------------------
@@ -67,14 +70,17 @@ def build_feature_vector(
     rank1: float, rank2: float, pts1: float, pts2: float,
     round_enc: int, series_enc: int, surface_enc: int,
     court_enc: int, best_of: int,
+    p1_form: float = 0.5, p2_form: float = 0.5,
 ) -> np.ndarray:
     rank_diff      = rank1 - rank2
     rank_ratio     = rank1 / max(rank2, 1)
     log_rank_diff  = np.log(max(rank1, 1)) - np.log(max(rank2, 1))
     pts_diff       = pts1 - pts2
+    form_diff      = p1_form - p2_form
     return np.array([[
         rank_diff, rank_ratio, log_rank_diff, pts_diff,
         round_enc, series_enc, surface_enc, court_enc, best_of,
+        p1_form, p2_form, form_diff,
     ]])
 
 
@@ -141,6 +147,14 @@ with ctx3:
     best_of = st.radio("Best of", [3, 5], horizontal=True)
     st.write("")  # spacer
 
+st.subheader("Recent Form (last 10 matches)")
+st.caption("Win rate 0.0 = lost all recent matches · 1.0 = won all recent matches · 0.5 = unknown")
+form1, form2 = st.columns(2)
+with form1:
+    p1_form = st.slider(f"{p1} win rate", 0.0, 1.0, 0.5, step=0.05, key="form1")
+with form2:
+    p2_form = st.slider(f"{p2} win rate", 0.0, 1.0, 0.5, step=0.05, key="form2")
+
 st.divider()
 
 # ---------------------------------------------------------------------------
@@ -158,6 +172,8 @@ if st.button("🎾 Predict Match", type="primary", use_container_width=True):
             surface_enc=SURFACE_MAP[surface],
             court_enc=COURT_MAP[court],
             best_of=best_of,
+            p1_form=p1_form,
+            p2_form=p2_form,
         )
 
         proba = pipeline.predict_proba(X)[0]
@@ -203,6 +219,9 @@ matches from 2000–2019. Validated on 2020 data, evaluated on ≥ 2021 data.
 | `surface_enc` | Surface type (0–3) |
 | `court_enc` | Indoor/Outdoor (0/1) |
 | `best_of` | 3 or 5 sets |
+| `p1_form_10` | Player 1 win rate — last 10 matches |
+| `p2_form_10` | Player 2 win rate — last 10 matches |
+| `form_diff` | p1_form_10 − p2_form_10 |
 
 **Why no betting odds?** Odds encode post-announcement market information and
 cause data leakage, inflating accuracy to unrealistic levels.
@@ -211,7 +230,7 @@ cause data leakage, inflating accuracy to unrealistic levels.
 memorise historical win rates per player rather than learn match-context
 patterns that generalise.
 
-**Validation metrics:** Accuracy ≈ 63%, ROC-AUC ≈ 0.69 (hold-out set).
+**Validation metrics:** Accuracy ≈ 63%, ROC-AUC ≈ 0.694 (hold-out set).
 """)
 
 st.caption("ATP Tennis Match Predictor · Built with Streamlit & scikit-learn")

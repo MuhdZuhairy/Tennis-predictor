@@ -15,6 +15,7 @@ FEATURES_PATH = ROOT / "data" / "features.parquet"
 FEATURE_COLS = [
     "rank_diff", "rank_ratio", "log_rank_diff", "pts_diff",
     "round_enc", "series_enc", "surface_enc", "court_enc", "best_of",
+    "p1_form_10", "p2_form_10", "form_diff",
 ]
 
 
@@ -73,7 +74,8 @@ def test_validation_accuracy_above_chance(pipeline, val_data):
 
 def test_single_row_prediction(pipeline):
     """Model must handle a single-row input (as used by the Streamlit UI)."""
-    X_single = np.array([[10.0, 1.1, 0.1, 500.0, 1, 4, 3, 1, 3]])
+    # 12 features: 9 original + p1_form_10, p2_form_10, form_diff
+    X_single = np.array([[10.0, 1.1, 0.1, 500.0, 1, 4, 3, 1, 3, 0.6, 0.4, 0.2]])
     proba = pipeline.predict_proba(X_single)
     assert proba.shape == (1, 2)
     assert abs(proba[0].sum() - 1.0) < 1e-6

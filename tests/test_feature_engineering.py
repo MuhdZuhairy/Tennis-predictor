@@ -87,4 +87,4 @@ def test_features_parquet_shape():
     parquet = ROOT / "data" / "features.parquet"
     df = pd.read_parquet(parquet)
     assert df.shape[0] == 69100, f"Expected 69100 rows, got {df.shape[0]}"
-    assert df.shape[1] == 11, f"Expected 11 columns, got {df.shape[1]}"
+    assert df.shape[1] == 14, f"Expected 14 columns (12 features + target + split), got {df.shape[1]}"

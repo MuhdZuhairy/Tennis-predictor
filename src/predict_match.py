@@ -34,6 +34,9 @@ FEATURE_COLS = [
     "surface_enc",
     "court_enc",
     "best_of",
+    "p1_form_10",
+    "p2_form_10",
+    "form_diff",
 ]
 
 # Index into the hold-out set (0-based).  Change to try different matches.

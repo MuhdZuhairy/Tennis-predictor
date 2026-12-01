@@ -36,6 +36,9 @@ FEATURE_COLS = [
     "surface_enc",
     "court_enc",
     "best_of",
+    "p1_form_10",
+    "p2_form_10",
+    "form_diff",
 ]
 
 
