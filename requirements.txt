@@ -1,0 +1,23 @@
+# ATP Tennis Win-Probability Predictor — dependencies
+# Install with: pip install -r requirements.txt
+
+# Data handling
+pandas>=2.1.0
+
+# Machine learning
+scikit-learn>=1.4.0
+
+# Model serialisation (bundled with scikit-learn but pinned here for clarity)
+joblib>=1.3.0
+
+# Web dashboard
+streamlit>=1.35.0
+
+# Plotting (feature importance charts)
+matplotlib>=3.8.0
+
+# Testing
+pytest>=8.0.0
+
+# Parquet file support (required by pandas read_parquet / to_parquet)
+pyarrow>=15.0.0

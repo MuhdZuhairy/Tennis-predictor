@@ -1,0 +1,425 @@
+
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deploy ke GitHub — Panduan Lengkap</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #1f2328;
+    background: #ffffff;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 32px 24px 48px;
+  }
+  h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+  h2 { font-size: 16px; font-weight: 700; margin: 28px 0 10px; color: #1f2328; }
+  h3 { font-size: 13px; font-weight: 600; color: #57606a; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .subtitle { color: #57606a; font-size: 13px; margin-bottom: 28px; }
+  .phase {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .phase-header {
+    background: #f7f8fa;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  .badge {
+    background: #3b82d4;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .badge.green { background: #16a34a; }
+  .badge.orange { background: #d97706; }
+  .phase-title { font-weight: 600; font-size: 14px; }
+  .phase-body { padding: 14px 16px; }
+  .step {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .step:last-child { margin-bottom: 0; }
+  .step-num {
+    min-width: 24px;
+    height: 24px;
+    background: #3b82d4;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .step-content { flex: 1; }
+  .step-content p { margin-bottom: 6px; }
+  code {
+    background: #f7f8fa;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    color: #1f2328;
+  }
+  pre {
+    background: #1f2328;
+    color: #e6edf3;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 8px 0 4px;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .comment { color: #8b949e; }
+  .cmd { color: #79c0ff; }
+  .str { color: #a5d6ff; }
+  .note {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  .note strong { color: #92400e; }
+  .tip {
+    background: #f0fdf4;
+    border: 1px solid #86efac;
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 13px;
+    margin: 8px 0;
+  }
+  .tip strong { color: #15803d; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th { background: #f7f8fa; text-align: left; padding: 7px 10px; border: 1px solid #e5e7eb; font-weight: 600; }
+  td { padding: 7px 10px; border: 1px solid #e5e7eb; }
+  td code { border: none; background: none; padding: 0; }
+  .tick { color: #16a34a; font-weight: 700; }
+  .cross { color: #dc2626; font-weight: 700; }
+  .divider { border: none; border-top: 1px solid #e5e7eb; margin: 24px 0; }
+  .footer { text-align: center; font-size: 12px; color: #57606a; margin-top: 40px; padding-top: 16px; border-top: 1px solid #e5e7eb; }
+  .url { color: #3b82d4; }
+  img-placeholder { display: block; background: #f7f8fa; border: 1px dashed #e5e7eb; border-radius: 6px; padding: 10px 14px; font-size: 12px; color: #57606a; margin: 6px 0; }
+</style>
+</head>
+<body>
+
+<h1>🚀 Deploy ATP Tennis Predictor ke GitHub</h1>
+<p class="subtitle">Panduan lengkap step-by-step — dari install Git hingga app live di Streamlit Cloud</p>
+
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="badge">Bahagian A</span>
+    <span class="phase-title">Install Git (sekali sahaja)</span>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p><strong>Download Git untuk Windows</strong></p>
+        <p>Pergi ke: <span class="url">https://git-scm.com/download/win</span></p>
+        <p>Klik <strong>"Click here to download"</strong> — ia akan mula download secara automatik.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p><strong>Install Git</strong></p>
+        <p>Jalankan installer. Semua tetapan default adalah OK — klik <strong>Next</strong> sahaja hingga selesai.</p>
+        <div class="tip"><strong>✓ Tip:</strong> Pastikan pilihan <em>"Git from the command line and also from 3rd-party software"</em> dipilih (default).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p><strong>Sahkan Git berjaya install</strong></p>
+        <p>Buka <strong>PowerShell baru</strong> (tutup yang lama dulu), kemudian taip:</p>
+        <pre><span class="cmd">git</span> <span class="str">--version</span>
+<span class="comment"># Patut keluar sesuatu seperti: git version 2.47.0.windows.2</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <p><strong>Set nama dan emel Git (sekali sahaja)</strong></p>
+        <pre><span class="cmd">git</span> config --global user.name <span class="str">"Nama Anda"</span>
+<span class="cmd">git</span> config --global user.email <span class="str">"emel@contoh.com"</span></pre>
+        <div class="note"><strong>⚠ Penting:</strong> Guna nama dan emel yang sama dengan akaun GitHub anda.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="badge">Bahagian B</span>
+    <span class="phase-title">Buat Repo Baru di GitHub</span>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p><strong>Log in GitHub</strong></p>
+        <p>Pergi ke <span class="url">https://github.com</span> dan log in.</p>
+        <p>Jika belum ada akaun, daftar percuma di sana.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p><strong>Buat repo baru</strong></p>
+        <p>Klik butang <strong>"+"</strong> di kanan atas → pilih <strong>"New repository"</strong></p>
+        <table>
+          <tr><th>Field</th><th>Nilai yang dicadangkan</th></tr>
+          <tr><td>Repository name</td><td><code>tennis-predictor</code></td></tr>
+          <tr><td>Description</td><td><code>ATP Tennis Win Probability Predictor</code></td></tr>
+          <tr><td>Visibility</td><td>Public (diperlukan untuk Streamlit Cloud free)</td></tr>
+          <tr><td>Add README</td><td><span class="cross">✗ Jangan tick</span> (kita dah ada README.md)</td></tr>
+          <tr><td>Add .gitignore</td><td><span class="cross">✗ Jangan tick</span> (kita dah ada .gitignore)</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p><strong>Klik "Create repository"</strong></p>
+        <p>GitHub akan tunjuk halaman kosong dengan URL repo anda. <strong>Simpan URL ini</strong> — contohnya:</p>
+        <pre>https://github.com/zzuha/tennis-predictor.git</pre>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="badge">Bahagian C</span>
+    <span class="phase-title">Push Kod ke GitHub</span>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p><strong>Buka PowerShell dalam folder projek</strong></p>
+        <p>Buka <strong>PowerShell</strong>, kemudian pergi ke folder projek:</p>
+        <pre><span class="cmd">cd</span> <span class="str">"C:\Users\zzuha\OneDrive\Tennis-predictor"</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p><strong>Mulakan Git repository</strong></p>
+        <pre><span class="cmd">git</span> init</pre>
+        <p>Output yang dijangka:</p>
+        <pre><span class="comment">Initialized empty Git repository in C:/Users/zzuha/OneDrive/Tennis-predictor/.git/</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p><strong>Semak fail mana yang akan di-commit</strong></p>
+        <pre><span class="cmd">git</span> status</pre>
+        <p>Pastikan <code>atp_tennis.csv</code> <strong>TIDAK</strong> tersenarai (ia akan exclude oleh .gitignore).</p>
+        <div class="tip"><strong>✓ Fail yang patut tersenarai:</strong> app.py, requirements.txt, README.md, src/, data/*.parquet, data/player_lookup.csv, models/rf_model.pkl, tests/, .streamlit/</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <p><strong>Tambah semua fail ke staging</strong></p>
+        <pre><span class="cmd">git</span> add .</pre>
+        <p>Semak sekali lagi apa yang akan di-commit:</p>
+        <pre><span class="cmd">git</span> status --short</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <p><strong>Buat commit pertama</strong></p>
+        <pre><span class="cmd">git</span> commit -m <span class="str">"Initial commit: ATP Tennis Win Probability Predictor"</span></pre>
+        <p>Output yang dijangka (lebih kurang):</p>
+        <pre><span class="comment">[main (root-commit) abc1234] Initial commit: ATP Tennis Win Probability Predictor
+ 25 files changed, 1500 insertions(+)</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <p><strong>Namakan branch utama sebagai "main"</strong></p>
+        <pre><span class="cmd">git</span> branch -M main</pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-content">
+        <p><strong>Sambung ke GitHub repo anda</strong></p>
+        <p>Gantikan URL di bawah dengan URL repo anda sendiri:</p>
+        <pre><span class="cmd">git</span> remote add origin https://github.com/<span class="str">USERNAME</span>/tennis-predictor.git</pre>
+        <div class="note"><strong>⚠ Gantikan</strong> <code>USERNAME</code> dengan username GitHub anda yang sebenar.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-content">
+        <p><strong>Push ke GitHub</strong></p>
+        <pre><span class="cmd">git</span> push -u origin main</pre>
+        <p>Git akan minta <strong>username dan password GitHub</strong>.</p>
+        <div class="note">
+          <strong>⚠ GitHub tidak terima password biasa lagi.</strong> Anda perlu guna <strong>Personal Access Token (PAT)</strong> sebagai ganti password.<br /><br />
+          <strong>Cara buat PAT:</strong><br />
+          1. GitHub → klik gambar profil → <em>Settings</em><br />
+          2. Scroll bawah → <em>Developer settings</em> → <em>Personal access tokens</em> → <em>Tokens (classic)</em><br />
+          3. <em>Generate new token (classic)</em><br />
+          4. Tick <strong>repo</strong> (full control)<br />
+          5. Klik <em>Generate token</em><br />
+          6. <strong>Copy token tu</strong> — paste sebagai "password" masa git push
+        </div>
+        <p>Selepas push berjaya, output lebih kurang:</p>
+        <pre><span class="comment">Branch 'main' set up to track remote branch 'main' from 'origin'.
+ * [new branch]      main -&gt; main</span></pre>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-content">
+        <p><strong>Sahkan di GitHub</strong></p>
+        <p>Buka <span class="url">https://github.com/USERNAME/tennis-predictor</span> dalam browser. Semua fail patut kelihatan.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="badge green">Bahagian D</span>
+    <span class="phase-title">Deploy ke Streamlit Cloud (BONUS — percuma!)</span>
+  </div>
+  <div class="phase-body">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <p><strong>Pergi ke Streamlit Cloud</strong></p>
+        <p><span class="url">https://share.streamlit.io</span> → Log in dengan akaun GitHub anda.</p>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <p><strong>Buat app baru</strong></p>
+        <p>Klik <strong>"Create app"</strong> → <strong>"Deploy a public app from GitHub"</strong></p>
+        <table>
+          <tr><th>Field</th><th>Nilai</th></tr>
+          <tr><td>Repository</td><td><code>USERNAME/tennis-predictor</code></td></tr>
+          <tr><td>Branch</td><td><code>main</code></td></tr>
+          <tr><td>Main file path</td><td><code>app.py</code></td></tr>
+          <tr><td>App URL (optional)</td><td>Boleh letak nama custom, contoh: <code>atp-predictor</code></td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <p><strong>Klik "Deploy!"</strong></p>
+        <p>Streamlit Cloud akan:</p>
+        <p>① Clone repo anda  →  ② Install semua dari <code>requirements.txt</code>  →  ③ Jalankan <code>app.py</code></p>
+        <p>Ambil masa lebih kurang <strong>2–5 minit</strong> untuk siap.</p>
+        <div class="tip"><strong>✓ Model tidak perlu di-train semula</strong> — <code>models/rf_model.pkl</code> sudah ada dalam repo.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <p><strong>App anda live!</strong></p>
+        <p>URL app anda akan jadi sesuatu seperti:</p>
+        <pre>https://atp-predictor.streamlit.app</pre>
+        <p>Boleh share link ini dengan sesiapa sahaja.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<div class="phase">
+  <div class="phase-header">
+    <span class="badge orange">Bahagian E</span>
+    <span class="phase-title">Kemaskini App di Masa Hadapan</span>
+  </div>
+  <div class="phase-body">
+    <p style="margin-bottom:10px">Bila-bila masa anda ubah kod dan nak update app yang live:</p>
+    <pre><span class="comment"># Edit fail yang perlu, kemudian:</span>
+<span class="cmd">git</span> add .
+<span class="cmd">git</span> commit -m <span class="str">"Describe your changes here"</span>
+<span class="cmd">git</span> push</pre>
+    <p>Streamlit Cloud akan auto-detect push baru dan <strong>redeploy secara automatik</strong>.</p>
+  </div>
+</div>
+
+
+<hr class="divider" />
+
+<h2>Ringkasan Fail dalam Repo</h2>
+<table>
+  <tr><th>Fail / Folder</th><th>Saiz</th><th>Di-commit?</th></tr>
+  <tr><td><code>app.py</code></td><td>7 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>requirements.txt</code></td><td>1 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>README.md</code></td><td>3 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>src/</code> (5 scripts)</td><td>~30 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>tests/</code> (4 files)</td><td>~15 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>models/rf_model.pkl</code></td><td>15.9 MB</td><td><span class="tick">✓ Ya</span> (model sudah trained)</td></tr>
+  <tr><td><code>data/cleaned.parquet</code></td><td>0.7 MB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>data/features.parquet</code></td><td>0.8 MB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>data/player_lookup.csv</code></td><td>38 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>.streamlit/config.toml</code></td><td>1 KB</td><td><span class="tick">✓ Ya</span></td></tr>
+  <tr><td><code>atp_tennis.csv</code></td><td>8.8 MB</td><td><span class="cross">✗ Tidak</span> (dalam .gitignore)</td></tr>
+</table>
+
+<div class="footer">Made with IBM Bob</div>
+</body>
+</html>
